@@ -1,0 +1,79 @@
+@using Learning_Management_System.Models
+@{
+    ViewData["Title"] = "ESU - Announcements";
+    Layout = "_Layout";
+    var notifications = ViewBag.Notifications as IEnumerable<Notification> ?? Enumerable.Empty<Notification>();
+    int unread = ViewBag.UnreadCount ?? 0;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/announcements.css">
+}
+
+@await Html.PartialAsync("_StudentNav")
+
+
+<div class="container-fluid py-4">
+    <main class="main-content flex-grow-1 p-4 p-md-5">
+        <div class="container-fluid max-w-lg">
+            <header class="d-flex justify-content-between align-items-center mb-5">
+                <div>
+                    <h1 class="page-title fs-2 fw-bold">Announcements</h1>
+                    <p class="page-subtitle text-secondary">Stay updated with the latest news and announcements.</p>
+                </div>
+                
+            </header>
+
+            <div class="search-container d-flex justify-content-between align-items-center mb-5">
+                <div class="input-group" style="max-width: 420px;">
+                    <span class="input-group-text bg-transparent border-end-0">
+                        <i class="fas fa-search text-secondary"></i>
+                    </span>
+                    <input type="text" class="form-control search-input border-start-0 " placeholder="Search announcements...">
+                </div>
+                @* <button class="btn btn-primary new-announcement-btn fw-semibold">
+          <i class="fas fa-plus me-2"></i> New Announcement
+        </button> *@
+            </div>
+
+            <div class="d-flex flex-column gap-4">
+                @if (!notifications.Any())
+                {
+                    <div class="announcement-card card bg-tertiary rounded-3">
+                        <div class="card-body p-4">
+                            <p class="card-text text-secondary small mb-0">You’re all caught up! No announcements at the moment.</p>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    @foreach (var notification in notifications)
+                    {
+                        <div class="announcement-card card bg-tertiary rounded-3">
+                            <div class="card-body p-4">
+                                <div class="d-flex align-items-start">
+                                    <div class="flex-grow-1">
+                                        <div class="d-flex align-items-center gap-3 mb-2">
+                                            <span class="badge @(notification.IsRead ? "badge-events" : "badge-urgent") rounded-pill">
+                                                @(notification.IsRead ? "Info" : "")
+                                            </span>
+                                            <h5 class="card-title mb-0 fs-6 fw-semibold">@notification.Message</h5>
+                                        </div>
+                                        <small class="text-secondary opacity-75" style="font-size: 0.75rem;">@notification.CreatedAt.ToString("MMMM d, yyyy h:mm tt")</small>
+                                    </div>
+                                    <small class="text-secondary ms-4 flex-shrink-0">@notification.CreatedAt.ToShortDateString()</small>
+                                </div>
+                                
+
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </main>
+</div>
+
+@section Scripts {
+    <script src="~/js/announcements.js"></script>
+}

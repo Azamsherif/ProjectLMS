@@ -1,0 +1,110 @@
+/* Quiz Page Styles */
+
+/* Sticky Timer */
+.quiz-timer-sticky {
+    position: fixed;
+    top: 5rem; /* Adjust based on header height */
+    right: 2rem;
+    z-index: 1000;
+    background-color: white;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    border: 1px solid #dee2e6;
+    width: 200px;
+    transition: all 0.3s ease;
+}
+
+.quiz-timer-sticky.timer-warning {
+    background-color: #fff3cd;
+    border-color: #ffecb5;
+    color: #856404;
+    animation: pulse 1s infinite;
+}
+
+.quiz-timer-sticky.timer-danger {
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+    color: #721c24;
+    animation: pulse 0.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Question Styles */
+.quiz-question {
+    background-color: #fff;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid #e9ecef;
+}
+
+/* Option Styles - Standard Radio Button Implementation */
+.quiz-option-label {
+    display: block;
+    padding: 1rem;
+    border: 2px solid #dee2e6;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background-color: #fff;
+    position: relative;
+    font-weight: 500;
+}
+
+.quiz-option-label:hover {
+    background-color: #f8f9fa;
+    border-color: #adb5bd;
+}
+
+/* Hide the actual radio input visually but keep it accessible */
+.btn-check {
+    position: absolute;
+    clip: rect(0,0,0,0);
+    pointer-events: none;
+}
+
+/* Selected State - Pure CSS */
+.btn-check:checked + .quiz-option-label {
+    background-color: #e7f1ff;
+    border-color: #0d6efd;
+    color: #0d6efd;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Checkmark Indicator */
+.btn-check:checked + .quiz-option-label::after {
+    content: "✓";
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .quiz-timer-sticky {
+        top: auto;
+        bottom: 1rem;
+        right: 1rem;
+        width: auto;
+        padding: 0.5rem 1rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .quiz-timer-sticky .text-muted {
+        display: none;
+    }
+    
+    .quiz-timer-sticky .h4 {
+        font-size: 1.1rem;
+    }
+}
