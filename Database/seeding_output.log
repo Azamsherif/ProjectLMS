@@ -1,0 +1,52 @@
+Changed database context to 'LMS'.
+========================================
+   LMS Simplified Seeding (Fixed)      
+========================================
+ 
+? [1/10] Creating Institutions...
+  ? Created 2 institutions
+? [2/10] Creating Academic Terms...
+  ? Created 2 academic terms
+? [3/10] Creating Users...
+  ? Created instructor
+  ? Created 3 students
+? [4/10] Creating Instructor Profiles...
+  ? Created instructor profile
+? [5/10] Creating Student Profiles...
+  ? Created 3 student profiles
+? [6/10] Creating Courses...
+  ? Course already exists
+? [7/10] Verifying GradeBook...
+  ? Created GradeBook
+? [8/10] Creating Enrollments...
+  ? Created 3 enrollments
+? [9/10] Creating Grades...
+  ? Created 9 grades
+ 
+? [10/10] Generating Summary...
+ 
+========================================
+          SUMMARY                      
+========================================
+Table               Records    
+------------------- -----------
+Institutions                  3
+Academic Terms                3
+Users                         8
+Instructor Profiles           2
+Student Profiles              4
+Courses                       1
+GradeBooks                    1
+Enrollments                   4
+Grades                        9
+ 
+? Seeding Complete!
+ 
+Test Credentials:
+  Instructor: dr.ahmed@lms.com / password123
+  Student: mohamed.ahmed@student.lms.com / password123
+ 
+Test URLs:
+  /Instructor/Grading
+  /Student/Grades
+ 
