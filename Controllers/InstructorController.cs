@@ -298,7 +298,6 @@ namespace Learning_Management_System.Controllers
         #endregion
         //======================== Lecture Management ====================================== ✔️ //
         #region 3. Lecture Management
-        [HttpPost]
         //  =============================== Add Lecture ================================
         [HttpPost]
         public async Task<IActionResult> AddLecture(int courseId, string title, string description)
